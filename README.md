@@ -5,16 +5,26 @@ Playwright TypeScript automation project for testing the login, registration, an
 ## Project Structure
 
 ```
-├── api/
+├── api_test/
 │   └── login-api.spec.ts       # Login API test specifications
-├── data/
-│   └── test-data.ts            # Centralized test data and configurations
-├── pages/
-│   ├── LoginPage.ts            # Page Object Model for login functionality
-│   └── RegistrationPage.ts     # Page Object Model for registration functionality
-├── tests/
-│   ├── login.spec.ts           # Login test specifications
-│   └── registration.spec.ts    # Registration test specifications
+├── mobile/
+│   ├── apps/                   # APK files for mobile testing
+│   ├── config/
+│   │   └── wdio.conf.ts        # WebdriverIO/Appium configuration
+│   ├── pages/
+│   │   ├── HomePage.ts         # Home screen Page Object
+│   │   └── ViewsPage.ts        # Views screen Page Object
+│   └── tests/
+│       └── navigation.spec.ts  # Mobile navigation tests
+├── Web_test/
+│   ├── data/
+│   │   └── test-data.ts        # Centralized test data and configurations
+│   ├── pages/
+│   │   ├── LoginPage.ts        # Page Object Model for login functionality
+│   │   └── RegistrationPage.ts # Page Object Model for registration functionality
+│   └── tests/
+│       ├── login.spec.ts       # Login test specifications
+│       └── registration.spec.ts # Registration test specifications
 ├── utils/
 │   └── data-generator.ts       # Dynamic data generation utilities
 ├── playwright.config.ts        # Playwright configuration
@@ -170,6 +180,46 @@ API Documentation: https://www.automationexercise.com/api_list
 
 8. **Empty Credentials**
    - Test with empty email and password values
+
+### Mobile Tests (`mobile/tests/navigation.spec.ts`)
+
+Mobile automation tests using **Appium + WebdriverIO** for Android applications.
+
+#### Prerequisites
+- Java JDK 11+
+- Android Studio with SDK
+- Android Emulator (e.g., Pixel 6, API 33)
+- Appium (`npm install -g appium`)
+- UiAutomator2 driver (`appium driver install uiautomator2`)
+
+#### Test Scenarios
+1. **App Navigation Test**
+   - Launch API Demos app via Appium
+   - Tap on "Views" menu item
+   - Verify Views page is displayed
+
+#### Running Mobile Tests
+```bash
+# Start Android Emulator first, then:
+npm run test:mobile
+```
+
+#### Mobile Project Structure
+```
+mobile/
+├── apps/                    # APK files for testing
+│   └── ApiDemos-debug.apk
+├── config/
+│   └── wdio.conf.ts         # WebdriverIO/Appium configuration
+├── pages/                   # Page Objects
+│   ├── HomePage.ts
+│   └── ViewsPage.ts
+└── tests/
+    └── navigation.spec.ts
+```
+
+#### Configuration
+Edit `mobile/config/wdio.conf.ts` to modify device settings, platform version, and APK path.
 
 ## Dynamic Data Generation
 
