@@ -1,0 +1,32 @@
+{
+  "name": "flairtechtask",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript automation for Automation Exercise website",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui",
+    "test:debug": "npx playwright test --debug",
+    "report": "npx playwright show-report",
+    "test:mobile": "npx wdio run mobile/config/wdio.conf.ts",
+    "appium": "appium"
+  },
+  "keywords": ["playwright", "automation", "testing", "appium", "mobile"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/mocha": "^10.0.6",
+    "@wdio/appium-service": "^8.32.0",
+    "@wdio/cli": "^8.32.0",
+    "@wdio/local-runner": "^8.32.0",
+    "@wdio/mocha-framework": "^8.32.0",
+    "@wdio/spec-reporter": "^8.32.0",
+    "appium": "^2.4.1",
+    "appium-uiautomator2-driver": "^2.45.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
